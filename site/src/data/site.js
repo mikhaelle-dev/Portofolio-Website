@@ -97,6 +97,23 @@ const SITE = {
       buttons: [{ label: { en: "View certificate PDF", id: "Lihat PDF sertifikat" }, url: "assets/docs/img20261124_06394704.pdf" }]
     },
     {
+      name: "Cybersecurity and Cloud Fundamentals 1.0",
+      issuer: "Fortinet Training Institute",
+      date: "14/12/2026",
+      image: "assets/images/certificates/fortinet-cybersecurity-cloud-fundamentals.png",
+      images: ["assets/images/certificates/fortinet-cybersecurity-cloud-fundamentals.png"],
+      description: {
+        en: "Fortinet course certificate for Cybersecurity and Cloud Fundamentals 1.0.",
+        id: "Sertifikat kursus Fortinet untuk Cybersecurity and Cloud Fundamentals 1.0."
+      },
+      content: {
+        en: "## Course\nSuccessfully completed Cybersecurity and Cloud Fundamentals 1.0.",
+        id: "## Kursus\nBerhasil menyelesaikan Cybersecurity and Cloud Fundamentals 1.0."
+      },
+      skills: ["Cybersecurity", "Cloud Fundamentals"],
+      buttons: [{ label: { en: "View certificate PDF", id: "Lihat PDF sertifikat" }, url: "assets/docs/0496668180MR.pdf" }]
+    },
+    {
       name: "Intermediate Associate Network Administrator",
       issuer: "Komdigi",
       date: "02/11/2026",
