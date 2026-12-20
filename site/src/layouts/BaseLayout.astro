@@ -21,10 +21,12 @@ const { page, title, description = "Portofolio Mikhael Rakarenzo Mahendra di bid
   </head>
   <body data-page={page}>
     <div class="bg-grid" aria-hidden="true"></div>
-    <Header page={page} />
-    <slot />
-    <Footer />
-    <BottomNav page={page} />
+    <div id="app">
+      <Header page={page} />
+      <slot />
+      <Footer />
+      <BottomNav page={page} />
+    </div>
     <div class="overlay" id="detail-modal" role="dialog" aria-modal="true" aria-label="Detail" tabindex="-1"></div>
     <div class="overlay lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar" tabindex="-1">
       <button class="lb-btn lb-close" data-lb="close" aria-label="Tutup">×</button>

@@ -81,6 +81,18 @@ function addMarkdown(parent, source) {
   if (prose.childElementCount) parent.append(prose);
 }
 
+function localized(value) {
+  return typeof value === "object" && value !== null ? value[language] : value;
+}
+
+function assetUrl(url) {
+  return url.startsWith("assets/") ? `/${url}` : url;
+}
+
+function galleryLength() {
+  return current.images.length;
+}
+
 function paintGallery() {
   const gallery = document.getElementById("modal-gallery");
   if (!gallery || !current) return;
@@ -88,25 +100,25 @@ function paintGallery() {
   const main = make("button", "gallery-main");
   main.type = "button";
   main.dataset.action = "zoom";
-  main.setAttribute("aria-label", language === "en" ? "Zoom certificate image" : "Perbesar gambar sertifikat");
+  main.setAttribute("aria-label", language === "en" ? "Zoom gallery image" : "Perbesar gambar galeri");
   const image = document.createElement("img");
   image.src = current.images[galleryIndex];
-  image.alt = current.name;
+  image.alt = localized(current.imageAlts?.[galleryIndex]) || current.name;
   main.append(image);
   gallery.append(main);
-  if (current.images.length > 1) {
+  if (galleryLength() > 1) {
     const thumbs = make("div", "thumbs");
-    current.images.forEach((src, index) => {
+    for (let index = 0; index < galleryLength(); index += 1) {
       const button = make("button", index === galleryIndex ? "on" : "");
       button.type = "button";
       button.dataset.galleryIndex = String(index);
-      button.setAttribute("aria-label", `${language === "en" ? "Page" : "Halaman"} ${index + 1}`);
+      button.setAttribute("aria-label", localized(current.imageAlts?.[index]) || `${language === "en" ? "Page" : "Halaman"} ${index + 1}`);
       const thumb = document.createElement("img");
-      thumb.src = src;
+      thumb.src = current.images[index];
       thumb.alt = "";
       button.append(thumb);
       thumbs.append(button);
-    });
+    }
     gallery.append(thumbs);
   }
 }
@@ -132,7 +144,6 @@ function openDetail(button) {
   paintGallery();
 
   const facts = make("div", "facts");
-  const localized = (value) => typeof value === "object" && value !== null ? value[language] : value;
   if (current.type === "project") {
     if (current.role) addFact(facts, dictionary[language].role, localized(current.role));
     if (current.source) addFact(facts, dictionary[language].source, localized(current.source));
@@ -152,7 +163,7 @@ function openDetail(button) {
     const actions = make("div", "actions");
     current.buttons.forEach((action) => {
       const link = make("a", "btn", `${typeof action.label === "object" ? action.label[language] : action.label} ↗`);
-      link.href = action.url.startsWith("assets/") ? `/${action.url}` : action.url;
+      link.href = assetUrl(action.url);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       actions.append(link);
@@ -176,17 +187,21 @@ function showLightbox() {
   let image = lightbox.querySelector("img");
   if (!image) { image = document.createElement("img"); lightbox.prepend(image); }
   image.src = current.images[galleryIndex];
-  image.alt = current.name;
-  lightbox.querySelector(".lb-count").textContent = `${galleryIndex + 1} / ${current.images.length}`;
-  const multi = current.images.length > 1;
+  image.alt = localized(current.imageAlts?.[galleryIndex]) || current.name;
+  const count = galleryLength();
+  lightbox.querySelector(".lb-count").textContent = `${galleryIndex + 1} / ${count}`;
+  lightbox.querySelector(".lb-count").hidden = false;
+  lightbox.setAttribute("aria-label", language === "en" ? "Image preview" : "Pratinjau gambar");
+  const multi = count > 1;
   lightbox.querySelector(".lb-prev").hidden = !multi;
   lightbox.querySelector(".lb-next").hidden = !multi;
+  lightbox.scrollTop = 0;
   lightbox.classList.add("open");
 }
 
 function stepGallery(delta) {
   if (!current?.images?.length) return;
-  galleryIndex = (galleryIndex + delta + current.images.length) % current.images.length;
+  galleryIndex = (galleryIndex + delta + galleryLength()) % galleryLength();
   paintGallery();
   if (lightbox.classList.contains("open")) showLightbox();
 }
@@ -203,7 +218,11 @@ document.addEventListener("click", (event) => {
   if (target.dataset.open) { openDetail(target); return; }
   if (target.dataset.langToggle !== undefined) { setLanguage(language === "en" ? "id" : "en"); return; }
   if (target.dataset.cvLang) { setLanguage(target.dataset.cvLang); return; }
-  if (target.dataset.galleryIndex != null) { galleryIndex = Number(target.dataset.galleryIndex); paintGallery(); return; }
+  if (target.dataset.galleryIndex != null) {
+    galleryIndex = Number(target.dataset.galleryIndex);
+    paintGallery();
+    return;
+  }
   if (target.dataset.lb === "close") { lightbox.classList.remove("open"); return; }
   if (target.dataset.lb === "prev") { stepGallery(-1); return; }
   if (target.dataset.lb === "next") { stepGallery(1); return; }

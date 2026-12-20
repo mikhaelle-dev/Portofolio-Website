@@ -9,7 +9,7 @@ const description = localize(item.description);
   <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
   <span class="front"><span class="thumb"><img src={`/${image}`} data-dark-src={`/${item.image}`} data-light-src={`/${item.imageLight || item.image}`} alt={item.name} loading="lazy" /></span>
     <span class="card-body"><h3>{item.name}</h3><p class="card-description" data-id={description.id} data-en={description.en}>{description.id}</p>
-      {kind === "cert" && <span class="card-meta"><span>{item.issuer}</span>{item.date && <span>{item.date}</span>}</span>}
+      {(kind === "cert" || kind === "achievement") && item.issuer && <span class="card-meta"><span>{item.issuer}</span>{item.date && <span>{item.date}</span>}</span>}
     </span>
   </span>
 </button>

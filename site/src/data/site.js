@@ -234,6 +234,45 @@ const SITE = {
     }
   ],
 
+  achievements: [
+    {
+      name: "Juara 1 — Networking Talent Acceleration Batch 2 × Trinet",
+      image: "assets/achievements/nta-batch-2/03.png",
+      issuer: "IDN Network",
+      date: "08/12/2026",
+      images: [
+        "assets/achievements/nta-batch-2/03.png",
+        "assets/achievements/nta-batch-2/97.png",
+        "assets/achievements/nta-batch-2/selection-1-results.png",
+        "assets/achievements/nta-batch-2/selection-2-results.jpeg",
+        "assets/achievements/nta-batch-2/stage-3-network-topology.png",
+        "assets/achievements/nta-batch-2/stage-3-results-summary.png"
+      ],
+      imageAlts: [
+        { en: "Achievement certificate", id: "Sertifikat penghargaan" },
+        { en: "Networking Talent Acceleration certificate", id: "Sertifikat Networking Talent Acceleration" },
+        { en: "Stage 1 selection results", id: "Hasil seleksi Tahap 1" },
+        { en: "Stage 2 selection results", id: "Hasil seleksi Tahap 2" },
+        { en: "Stage 3 network topology", id: "Topologi jaringan Tahap 3" },
+        { en: "Stage 3 practical test results summary", id: "Ringkasan hasil tes praktik Tahap 3" }
+      ],
+      description: {
+        en: "First place in the final Stage 3 of Networking Talent Acceleration Batch 2, organized by ID-Networkers and PT Trinet Prima Solusi.",
+        id: "Meraih juara 1 pada final Tahap 3 Networking Talent Acceleration Batch 2, yang diselenggarakan oleh ID-Networkers dan PT Trinet Prima Solusi."
+      },
+      content: {
+        en: "## Final network challenge\nDesigned and configured the HQ and Building B network topology in Cisco Packet Tracer, connecting two ISPs, a firewall, DMZ, and internal services.\n\n- Segmented users and services with VLANs and trunks; configured EtherChannel, Rapid-PVST, and port security.\n- Added resilient gateway and routing with HSRP, OSPF, and eBGP to both ISPs.\n- Configured DHCP relay, NAT/PAT, and access-control rules for the network segments.",
+        id: "## Tantangan jaringan final\nMerancang dan mengonfigurasi topologi jaringan HQ dan Gedung B di Cisco Packet Tracer, yang menghubungkan dua ISP, firewall, DMZ, dan layanan internal.\n\n- Membagi pengguna dan layanan dengan VLAN dan trunk; mengatur EtherChannel, Rapid-PVST, dan port security.\n- Menerapkan gateway redundan dan routing dengan HSRP, OSPF, serta eBGP ke dua ISP.\n- Mengatur DHCP relay, NAT/PAT, dan aturan akses antarsegmen jaringan."
+      },
+      skills: ["Cisco Packet Tracer", "VLAN & Trunk", "EtherChannel", "HSRP & OSPF", "eBGP", "Firewall & ACL"],
+      buttons: [
+        { label: { en: "Stage 3 question PDF", id: "Soal Tahap 3 (PDF)" }, url: "assets/achievements/nta-batch-2/stage-3-question-sheet.pdf" },
+        { label: { en: "Stage 3 final results PDF", id: "Hasil Final Tahap 3 (PDF)" }, url: "assets/achievements/nta-batch-2/stage-3-results-report.pdf" },
+        { label: { en: "Download Packet Tracer file", id: "Download file Packet Tracer" }, url: "assets/achievements/nta-batch-2/packet-tracer-network-lab.pka" }
+      ]
+    }
+  ],
+
   about: {
     heading: { en: "About me", id: "Tentang saya" },
     paragraphs: [

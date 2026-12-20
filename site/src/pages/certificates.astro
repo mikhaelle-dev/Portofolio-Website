@@ -3,9 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Card from "../components/Card.astro";
 import SITE from "../data/site.js";
 ---
-<BaseLayout page="certificates" title="Sertifikat" description="Sertifikat pembelajaran jaringan dan keamanan siber Mikhael Rakarenzo Mahendra.">
+<BaseLayout page="certificates" title="Prestasi & Sertifikasi" description="Prestasi dan sertifikasi Mikhael Rakarenzo Mahendra.">
   <main class="wrap">
-    <div class="page-title reveal"><h1 data-id="Sertifikat" data-en="Certificates">Sertifikat</h1><p data-id="Kursus dan sertifikasi yang pernah aku raih." data-en="Courses and certifications I have earned.">Kursus dan sertifikasi yang pernah aku raih.</p></div>
-    <div class="grid cols-3">{SITE.certificates.map((certificate, index) => <Card item={certificate} index={index} kind="cert" />)}</div>
+    <div class="page-title reveal"><h1 data-id="Prestasi &amp; Sertifikasi" data-en="Achievements &amp; Certifications">Prestasi &amp; Sertifikasi</h1><p data-id="Prestasi dan sertifikasi yang pernah aku raih." data-en="Achievements and certifications I have earned.">Prestasi dan sertifikasi yang pernah aku raih.</p></div>
+    <section class="collection-section" aria-labelledby="achievement-title">
+      <h2 class="collection-title" id="achievement-title" data-id="Prestasi" data-en="Achievements">Prestasi</h2>
+      <div class="grid cols-3">{SITE.achievements.map((achievement, index) => <Card item={achievement} index={index} kind="achievement" />)}</div>
+    </section>
+    <section class="collection-section" aria-labelledby="certificates-title">
+      <h2 class="collection-title" id="certificates-title" data-id="Sertifikasi" data-en="Certifications">Sertifikasi</h2>
+      <div class="grid cols-3">{SITE.certificates.map((certificate, index) => <Card item={certificate} index={index} kind="cert" />)}</div>
+    </section>
   </main>
 </BaseLayout>
